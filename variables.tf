@@ -11,6 +11,10 @@ Optional:
     - function_alias
     - function_parameters
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -22,6 +26,11 @@ EOT
     function_alias             = optional(string)
     function_parameters        = optional(list(string))
     tags                       = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -9,5 +9,14 @@ resource "azurerm_log_analytics_saved_search" "log_analytics_saved_searches" {
   function_alias             = each.value.function_alias
   function_parameters        = each.value.function_parameters
   tags                       = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
